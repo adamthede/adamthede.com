@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
-/* Content sources for Hugo */
-@source "../../layouts/**/*.html";
-@source "../../content/**/*.md";
+/* Content sources. Tailwind looks for classes in every file .gitignore
+   does not exclude. Under Hugo, paths here resolve from the directory the
+   build runs in (the repo root), not from this file.
+   docs/ holds mockups and QA notes: its words must never become CSS. */
+@source not "docs";
 
 /* Custom theme — shared gold accent with thedetech.com */
 @theme {
