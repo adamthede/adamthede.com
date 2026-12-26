@@ -35,8 +35,8 @@ HUGO_INDEX_TODAY=2026-11-01 hugo --minify
 ## Local Development
 
 ```bash
-# Install dependencies
-npm install
+# Install dependencies, exactly as package-lock.json pins them
+npm ci
 
 # Start Hugo dev server with drafts
 hugo server -D
@@ -62,7 +62,7 @@ Requires [Hugo extended](https://gohugo.io/installation/) (v0.128.0+) and Node.j
    | Setting | Value |
    |---------|-------|
    | **Production branch** | `master` |
-   | **Build command** | `npm install && hugo --minify` |
+   | **Build command** | `npm ci && hugo --minify` |
    | **Build output directory** | `public` |
 
 5. **Set the environment variable** for the Hugo version (required: Cloudflare's default Hugo is very old):
@@ -90,7 +90,7 @@ Every push to `master` triggers an automatic build and deploy. No manual steps n
 ### Troubleshooting
 
 - **Build fails with "hugo: command not found"**: Make sure the `HUGO_VERSION` environment variable is set.
-- **Tailwind styles missing**: The build command must include `npm install` before `hugo` so PostCSS dependencies are available.
+- **Tailwind styles missing**: The build command must include `npm ci` before `hugo` so PostCSS dependencies are available. `npm ci` installs exactly what `package-lock.json` pins; after changing `package.json`, run `npm install` locally and commit the updated lockfile.
 - **Stale cache**: In the Cloudflare dashboard, go to **Caching** > **Purge Cache** if you see old content after a deploy.
 
 ## Project Structure
@@ -114,6 +114,7 @@ adamthede/
   static/                      # Favicons and the Open Graph image
   hugo.toml                    # Site configuration
   package.json                 # Tailwind + PostCSS deps
+  package-lock.json            # The exact versions npm ci installs
   postcss.config.js            # PostCSS pipeline
 ```
 
